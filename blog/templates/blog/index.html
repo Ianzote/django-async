@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block content %}
+<h1>Portfólio</h1>
+<p>Projetos e posts de Ian Evangelista.</p>
+{% for post in posts %}
+  <article class="post">
+    <h2><a href="{% url 'blog:post_detail' post.pk %}">{{ post.titulo }}</a></h2>
+    <p class="meta">{{ post.autor }} · {{ post.data_criacao|date:"d/m/Y H:i" }}</p>
+    <p>{{ post.conteudo|truncatewords:30 }}</p>
+  </article>
+{% empty %}
+  <p>Nenhum post publicado ainda. Cadastre pelo <a href="/admin/">admin</a>.</p>
+{% endfor %}
+{% endblock %}

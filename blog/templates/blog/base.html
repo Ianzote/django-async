@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Portfólio — Ian Evangelista{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="{% url 'blog:index' %}">Ian Evangelista</a>
+    <nav>
+      <a href="{% url 'blog:index' %}">Posts</a>
+      <a href="{% url 'blog:home' %}">Home</a>
+      <a href="/admin/">Admin</a>
+    </nav>
+  </header>
+  <main class="conteudo">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "blog/sidebar.html" %}
+  <footer class="rodape">Portfólio em Django — Ian Evangelista</footer>
+</body>
+</html>

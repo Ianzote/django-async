@@ -1,0 +1,10 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.titulo }} — Portfólio{% endblock %}
+{% block content %}
+<article class="post">
+  <h1>{{ post.titulo }}</h1>
+  <p class="meta">{{ post.autor }} · {{ post.data_criacao|date:"d/m/Y H:i" }}</p>
+  <p>{{ post.conteudo|linebreaks }}</p>
+  <p><a href="{% url 'blog:index' %}">← Voltar</a></p>
+</article>
+{% endblock %}
